@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boba Bliss — Fresh Bubble Tea</title>
+    <meta name="description" content="Boba Bliss — handcrafted bubble tea: milk teas, fruit teas, and specialty boba drinks."/>
+    <style>
+        :root{
+            --bg:#fff7f3; --accent:#ff6b6b; --muted:#6b6b6b; --card:#fff; --glass: rgba(255,255,255,0.6);
+            --radius:12px; --shadow: 0 6px 18px rgba(16,24,40,0.08);
+            --glass-2: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,237,230,0.6));
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: radial-gradient(1200px 600px at 10% 20%, rgba(255,107,107,0.08), transparent),
+                                    radial-gradient(1000px 500px at 90% 80%, rgba(255,203,129,0.06), transparent),
+                                    var(--bg);
+            color:#222; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+            padding:32px;
+        }
+        header{
+            display:flex; align-items:center; justify-content:space-between; gap:16px;
+            max-width:1100px; margin:0 auto 28px; padding:12px; background:var(--glass);
+            border-radius:16px; box-shadow:var(--shadow);
+            backdrop-filter: blur(6px);
+        }
+        .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit}
+        .logo{
+            width:56px; height:56px; display:grid; place-items:center; border-radius:12px;
+            background: linear-gradient(180deg,#fff 0%,#ffeceb 100%); box-shadow:0 6px 18px rgba(255,107,107,0.14);
+        }
+        .logo svg{width:40px; height:40px}
+        h1{font-size:1.1rem; margin:0}
+        nav{display:flex; gap:12px; align-items:center}
+        nav a{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:10px}
+        nav a:hover{background:rgba(0,0,0,0.04); color:#000}
+        .cart{
+            display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:white; padding:8px 12px;
+            border-radius:999px; box-shadow:0 6px 18px rgba(255,107,107,0.18); cursor:pointer;
+        }
+        main{max-width:1100px; margin:18px auto 60px; display:grid; grid-template-columns: 1fr 320px; gap:24px}
+        @media (max-width:880px){ main{grid-template-columns:1fr; padding:0 8px} header{flex-wrap:wrap} }
+        .hero{
+            background:var(--glass-2); border-radius:16px; padding:28px; box-shadow:var(--shadow);
+            display:flex; gap:20px; align-items:center;
+        }
+        .hero .info{flex:1}
+        .tag{display:inline-block; font-size:0.8rem; color:var(--accent); background:rgba(255,107,107,0.08);
+                 padding:6px 8px; border-radius:999px; margin-bottom:14px}
+        .hero h2{margin:0 0 8px; font-size:1.6rem}
+        .lead{color:var(--muted); margin:0 0 16px}
+        .cta{display:inline-flex; gap:10px}
+        .btn{
+            background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:12px; cursor:pointer;
+            font-weight:600; box-shadow:0 8px 24px rgba(255,107,107,0.18)
+        }
+        .secondary{background:transparent; border:1px solid rgba(0,0,0,0.06); color:#222}
+        .cup{
+            width:220px; height:220px; border-radius:20px; background:linear-gradient(180deg,#fff 0%, #fff0f0 100%);
+            display:grid; place-items:center; box-shadow:0 12px 40px rgba(16,24,40,0.06);
+        }
+        /* Menu */
+        .menu{margin-top:18px}
+        .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px}
+        @media (max-width:680px){ .menu-grid{grid-template-columns:1fr} .cup{width:160px;height:160px} }
+        .card{background:var(--card); border-radius:14px; padding:12px; display:flex; gap:12px; align-items:center; box-shadow:var(--shadow)}
+        .thumb{
+            width:72px; height:72px; border-radius:10px; background:linear-gradient(135deg,#fff3f2,#fff); display:grid; place-items:center; font-weight:700;
+            color:var(--accent); font-size:1.2rem;
+        }
+        .meta{flex:1}
+        .name{font-weight:700; margin:0}
+        .desc{font-size:0.9rem; color:var(--muted); margin:6px 0 0}
+        .price{font-weight:800; color:var(--accent)}
+        .add{background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px; border-radius:10px; cursor:pointer}
+        /* Sidebar / cart */
+        aside{background:var(--card); border-radius:12px; padding:16px; height:fit-content; box-shadow:var(--shadow)}
+        aside h3{margin:0 0 12px}
+        .hours{font-size:0.95rem; color:var(--muted); margin-bottom:12px}
+        .contact{display:flex; flex-direction:column; gap:8px}
+        .contact input,.contact textarea{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+        footer{max-width:1100px;margin:20px auto;color:var(--muted); font-size:0.9rem; text-align:center}
+        .cart-list{display:flex;flex-direction:column; gap:8px; margin:10px 0}
+        .cart-item{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#fff,#fff);padding:8px;border-radius:8px}
+        .small{font-size:0.85rem;color:var(--muted)}
+    </style>
+</head>
+<body>
+    <header>
+        <a class="brand" href="#">
+            <div class="logo" aria-hidden="true">
+                <!-- simple cup icon -->
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M8 18c0 0 4 28 12 28h24c8 0 12-28 12-28H8z" fill="#FFDFD9"/>
+                    <path d="M10 18h44" stroke="#FF6B6B" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="22" cy="44" r="3" fill="#3B3B3B"/>
+                    <circle cx="30" cy="44" r="3" fill="#3B3B3B"/>
+                    <circle cx="38" cy="44" r="3" fill="#3B3B3B"/>
+                </svg>
+            </div>
+            <div>
+                <h1>Boba Bliss</h1>
+                <div class="small">Handcrafted bubble tea</div>
+            </div>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="#menu">Menu</a>
+            <a href="#hours">Hours</a>
+            <a href="#contact">Contact</a>
+            <button class="cart" id="cartBtn" aria-label="Open cart">Cart <span id="cartCount" style="font-weight:700;margin-left:6px">0</span></button>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <div class="hero" role="region" aria-labelledby="hero-title">
+                <div class="info">
+                    <span class="tag">New: Brown Sugar Series</span>
+                    <h2 id="hero-title">Sip into happiness — fresh boba, made daily</h2>
+                    <p class="lead">Classic milk teas, fruity refreshments, and seasonal specials. Customize sweetness, ice, and toppings.</p>
+                    <div class="cta">
+                        <button class="btn" onclick="scrollToMenu()">Order now</button>
+                        <button class="btn secondary" onclick="alert('Phone: (555) 123-BOBA')">Call us</button>
+                    </div>
+
+                    <div class="menu" id="menu" style="margin-top:16px">
+                        <div style="display:flex;gap:8px;margin-bottom:8px">
+                            <label class="small" style="align-self:center">Filter:</label>
+                            <select id="filter" onchange="filterMenu()" style="padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+                                <option value="all">All</option>
+                                <option value="milk">Milk Tea</option>
+                                <option value="fruit">Fruit Tea</option>
+                                <option value="special">Specialty</option>
+                            </select>
+                            <div style="flex:1"></div>
+                        </div>
+
+                        <div class="menu-grid" id="menuGrid">
+                            <article class="card" data-type="milk">
+                                <div class="thumb">MT</div>
+                                <div class="meta">
+                                    <div style="display:flex;justify-content:space-between;align-items:center">
+                                        <div>
+                                            <div class="name">Classic Milk Tea</div>
+                                            <div class="desc">Black tea, milk, brown sugar boba</div>
+                                        </div>
+                                        <div style="text-align:right">
+                                            <div class="price">$4.50</div>
+                                            <button class="add" onclick="addToCart('Classic Milk Tea',4.5)">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card" data-type="special">
+                                <div class="thumb">BS</div>
+                                <div class="meta">
+                                    <div style="display:flex;justify-content:space-between;align-items:center">
+                                        <div>
+                                            <div class="name">Brown Sugar Boba</div>
+                                            <div class="desc">Caramelized sugar pearls, rich cream</div>
+                                        </div>
+                                        <div style="text-align:right">
+                                            <div class="price">$5.25</div>
+                                            <button class="add" onclick="addToCart('Brown Sugar Boba',5.25)">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card" data-type="milk">
+                                <div class="thumb">TR</div>
+                                <div class="meta">
+                                    <div style="display:flex;justify-content:space-between;align-items:center">
+                                        <div>
+                                            <div class="name">Taro Milk Tea</div>
+                                            <div class="desc">Creamy taro with tapioca</div>
+                                        </div>
+                                        <div style="text-align:right">
+                                            <div class="price">$4.95</div>
+                                            <button class="add" onclick="addToCart('Taro Milk Tea',4.95)">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card" data-type="fruit">
+                                <div class="thumb">FT</div>
+                                <div class="meta">
+                                    <div style="display:flex;justify-content:space-between;align-items:center">
+                                        <div>
+                                            <div class="name">Mango Fruit Tea</div>
+                                            <div class="desc">Fresh mango puree, green tea base</div>
+                                        </div>
+                                        <div style="text-align:right">
+                                            <div class="price">$4.25</div>
+                                            <button class="add" onclick="addToCart('Mango Fruit Tea',4.25)">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="card" data-type="special">
+                                <div class="thumb">MT</div>
+                                <div class="meta">
+                                    <div style="display:flex;justify-content:space-between;align-items:center">
+                                        <div>
+                                            <div class="name">Matcha Latte</div>
+                                            <div class="desc">Stone-ground matcha, silky milk</div>
+                                        </div>
+                                        <div style="text-align:right">
+                                            <div class="price">$5.00</div>
+                                            <button class="add" onclick="addToCart('Matcha Latte',5.00)">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+
+                        </div> <!-- menu-grid -->
+                    </div>
+                </div>
+
+                <div class="cup" aria-hidden="true">
+                    <!-- decorative cup -->
+                    <svg viewBox="0 0 120 120" width="160" height="160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="1">
+                                <stop offset="0" stop-color="#fffdfb"/>
+                                <stop offset="1" stop-color="#ffecef"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="12" width="100" height="96" rx="18" fill="url(#g)"/>
+                        <rect x="20" y="18" width="80" height="12" rx="6" fill="#FFD7D0"/>
+                        <g fill="#3B3B3B" opacity="0.95">
+                            <circle cx="44" cy="84" r="5"/>
+                            <circle cx="60" cy="84" r="5"/>
+                            <circle cx="76" cy="84" r="5"/>
+                        </g>
+                        <rect x="52" y="4" width="16" height="18" rx="6" fill="#FF6B6B"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <aside>
+            <h3 id="hours">Hours & Contact</h3>
+            <div class="hours">
+                Mon–Fri: 11:00 – 21:00<br/>
+                Sat–Sun: 10:00 – 22:00
+            </div>
+
+            <div>
+                <strong>Location</strong>
+                <div class="small">123 Bubble Lane, Flavor Town</div>
+            </div>
+
+            <div style="margin-top:12px">
+                <strong>Your Order</strong>
+                <div class="cart-list" id="cartList"><div class="small">No items yet</div></div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                    <div class="small">Total:</div>
+                    <div style="font-weight:800" id="cartTotal">$0.00</div>
+                </div>
+                <button class="btn" style="width:100%;margin-top:10px" onclick="checkout()">Checkout</button>
+            </div>
+
+            <div style="margin-top:14px" id="contact">
+                <h4 style="margin:8px 0">Send us a message</h4>
+                <form class="contact" onsubmit="sendMessage(event)">
+                    <input type="text" id="name" placeholder="Name" required/>
+                    <input type="email" id="email" placeholder="Email" required/>
+                    <textarea id="message" rows="3" placeholder="Message"></textarea>
+                    <button type="submit" class="btn secondary">Send</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        © <span id="year"></span> Boba Bliss — made with care. Follow local health guidelines and enjoy responsibly.
+    </footer>
+
+    <script>
+        // simple client-side cart and UI behaviors
+        const cart = [];
+        const cartCountEl = document.getElementById('cartCount');
+        const cartListEl = document.getElementById('cartList');
+        const cartTotalEl = document.getElementById('cartTotal');
+
+        function addToCart(name, price){
+            cart.push({name, price});
+            updateCartUI();
+        }
+        function updateCartUI(){
+            cartCountEl.textContent = cart.length;
+            cartListEl.innerHTML = '';
+            if(cart.length === 0){
+                cartListEl.innerHTML = '<div class="small">No items yet</div>';
+                cartTotalEl.textContent = '$0.00';
+                return;
+            }
+            cart.forEach((item, idx) => {
+                const el = document.createElement('div');
+                el.className = 'cart-item';
+                el.innerHTML = '<div>' + item.name + '</div><div style="display:flex;gap:10px;align-items:center"><div class="small">$' + item.price.toFixed(2) + '</div><button class="add" onclick="removeItem('+idx+')">Remove</button></div>';
+                cartListEl.appendChild(el);
+            });
+            const total = cart.reduce((s,i)=>s+i.price,0);
+            cartTotalEl.textContent = '$' + total.toFixed(2);
+        }
+        function removeItem(idx){
+            cart.splice(idx,1);
+            updateCartUI();
+        }
+        function checkout(){
+            if(cart.length === 0){ alert('Your cart is empty.'); return; }
+            const total = cart.reduce((s,i)=>s+i.price,0);
+            alert('Thanks! Your total is $' + total.toFixed(2) + '. (This is a demo.)');
+            cart.length = 0;
+            updateCartUI();
+        }
+
+        // menu filtering
+        function filterMenu(){
+            const sel = document.getElementById('filter').value;
+            document.querySelectorAll('#menuGrid .card').forEach(card => {
+                const t = card.getAttribute('data-type');
+                if(sel === 'all' || sel === t) card.style.display = '';
+                else card.style.display = 'none';
+            });
+        }
+
+        // contact form
+        function sendMessage(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if(!name || !email){ alert('Please provide name and email.'); return; }
+            alert('Thanks, ' + name + '! We received your message.');
+            e.target.reset();
+        }
+
+        // helper UI
+        function scrollToMenu(){ document.getElementById('menu').scrollIntoView({behavior:'smooth'}); }
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // keyboard accessibility: open cart on Enter
+        document.getElementById('cartBtn').addEventListener('click', ()=>{ document.querySelector('aside').scrollIntoView({behavior:'smooth'}); });
+    </script>
+</body>
+</html>
